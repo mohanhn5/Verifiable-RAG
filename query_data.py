@@ -30,7 +30,7 @@ def query_rag(query_text: str):
     db = Chroma(persist_directory=CHROMA_PATH, embedding_function=embedding_function)
 
     # 2. Search the DB
-    results = db.similarity_search_with_score(query_text, k=5)
+    results = db.similarity_search_with_score(query_text, k=3)
 
     # 3. Format Context
     context_text = "\n\n---\n\n".join([doc.page_content for doc, _score in results])
